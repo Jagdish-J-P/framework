@@ -699,7 +699,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileEnableForeignKeyConstraints()
     {
-        return 'SET CONSTRAINTS ALL IMMEDIATE;';
+        return "SET session_replication_role = 'origin';";
     }
 
     /**
@@ -709,7 +709,7 @@ class PostgresGrammar extends Grammar
      */
     public function compileDisableForeignKeyConstraints()
     {
-        return 'SET CONSTRAINTS ALL DEFERRED;';
+        return "SET session_replication_role = 'replica';";
     }
 
     /**
